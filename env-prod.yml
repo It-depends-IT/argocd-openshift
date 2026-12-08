@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: nurse-training-app
+  name: nurse-training-app-prod
   namespace: env-group1-argocd
 spec:
   destination:
