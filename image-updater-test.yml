@@ -1,0 +1,35 @@
+apiVersion: argocd-image-updater.argoproj.io/v1alpha1
+kind: ImageUpdater
+metadata:
+  name: nurse-training-app-test
+  namespace: env-group1-argocd
+spec:
+  writeBackConfig:
+    method: git:secret:image-updater-git
+    gitConfig:
+      repository: git@github.com:It-depends-IT/deployment-openshift.git
+      branch: main
+      writeBackTarget: kustomization
+  applicationRefs:
+    - namePattern: nurse-training-app-test
+      commonUpdateSettings:
+        updateStrategy: digest
+        pullSecret: pullsecret:env-group1-argocd/ghcr-pull-secret
+      images:
+        - alias: auth
+          imageName: ghcr.io/it-depends-it/nurse-training-app-auth:develop
+        - alias: cms
+          imageName: ghcr.io/it-depends-it/nurse-training-app-cms:develop
+        - alias: courses
+          imageName: ghcr.io/it-depends-it/nurse-training-app-courses:develop
+        - alias: db-manager
+          imageName: ghcr.io/it-depends-it/nurse-training-app-db-manager:develop
+          commonUpdateSettings:
+            forceUpdate: true
+            updateStrategy: digest
+        - alias: docs
+          imageName: ghcr.io/it-depends-it/nurse-training-app-docs:develop
+        - alias: queue-worker
+          imageName: ghcr.io/it-depends-it/nurse-training-app-queue-worker:develop
+        - alias: frontend
+          imageName: ghcr.io/it-depends-it/frontend-web:pre-release
