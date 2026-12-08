@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: grafana
+  namespace: env-group1-argocd
+spec:
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: env-group1-grafana
+  project: paas-env-group1
+  source:
+    path: grafana
+    repoURL: https://github.com/It-depends-IT/deployment-openshift.git
+    targetRevision: main
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
